@@ -165,6 +165,12 @@
       showPayModal("결제 모듈을 불러오는 중입니다", "인터넷 연결을 확인하신 뒤 잠시 후 다시 시도해 주세요.");
       return;
     }
+    // GA4: 결제 버튼 클릭 이벤트 (gtag가 없거나 오류가 나도 결제 흐름에는 영향 없음)
+    try {
+      if (typeof gtag === "function") {
+        gtag("event", "begin_checkout", { item_name: PAYAPP_CONFIG.goodname, value: PAYAPP_CONFIG.price, currency: "KRW" });
+      }
+    } catch (e) {}
     try {
       PayApp.payrequest({
         userid: PAYAPP_CONFIG.userid,
