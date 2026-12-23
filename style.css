@@ -1476,3 +1476,6 @@ body.promo-active .paid-zone.is-locked .paid-content { max-height: 520px; }
 /* 관상 웹: 특가 중 잠금 영역 높이 (목차 6줄 + 미리보기 + 특가 가격 블록) */
 body.promo-active .paid-zone.is-locked { min-height: 690px; }
 body.promo-active .paid-zone.is-locked .paid-content { max-height: 690px; }
+
+/* 특가 결제 버튼 문구가 단어 중간에서 줄바꿈되지 않도록 */
+body.promo-active .lock-btn { word-break: keep-all; line-height: 1.45; }
