@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AI 관상 × 혈액형 리포트 · 얼굴 사진으로 보는 삼정·오관 관상과 혈액형·MBTI 성향</title>
+  <meta name="description" content="관상·혈액형·MBTI를 같이 보는 요즘 인기 AI 분석. 얼굴 사진은 서버에 저장되지 않고 브라우저에서만 분석합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI 관상 × 혈액형 리포트" />
+  <meta property="og:description" content="관상·혈액형·MBTI를 같이 보는 요즘 인기 AI 분석. 얼굴 사진은 서버에 저장되지 않고 브라우저에서만 분석합니다." />
+  <meta property="og:url" content="https://plan7extra.github.io/face-reading/" />
+  <meta property="og:image" content="https://plan7extra.github.io/face-reading/sample_face.jpg" />
+  <meta name="naver-site-verification" content="5f8c60f8a483d6117b3ed46856f8e7a8ffd666e4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9538967636330472" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="badge">🔒 브라우저 안에서만 분석 · 사진 서버 미전송</div>
+      <h1>AI 관상 × 혈액형<br />리포트</h1>
+      <p class="trend-hook">요즘 TV·예능에서도 화제인 그 조합!<br /><span>관상 × 혈액형 × MBTI — 내 폰에서 10초 만에 확인</span></p>
+      <p class="subtitle">관상과 혈액형을 같이 보는 요즘 인기 AI 분석, 사진은 서버에 남지 않아요</p>
+    </header>
+
+    <!-- ================= 입력 화면 ================= -->
+    <main id="input-section">
+      <div class="card form-card">
+        <!-- 첫 화면 필수 고지: 서버 미전송 · 기기 내 처리 -->
+        <div class="privacy-banner" role="note">
+          <strong>🔒 사진은 외부 서버로 전송·저장되지 않아요.</strong>
+          <p>얼굴 사진은 오직 이 브라우저(기기) 안에서만 분석되고, 분석 직후 사진 원본은 메모리에서 즉시 해제됩니다. 서버비 0원 구조라 사진을 보관할 곳도 없습니다.</p>
+        </div>
+
+        <section class="field-group">
+          <label class="field-label">1. 얼굴 정면 사진</label>
+          <div class="upload-row">
+            <button type="button" id="btn-upload" class="upload-btn upload-btn--main">📷 얼굴 사진 올리기</button>
+            <button type="button" id="btn-camera" class="upload-btn">🤳 지금 촬영하기</button>
+          </div>
+          <input type="file" id="face-file" accept="image/*" class="visually-hidden" aria-label="얼굴 사진 선택" />
+          <input type="file" id="face-camera" accept="image/*" capture="user" class="visually-hidden" aria-label="얼굴 사진 촬영" />
+          <!-- 업로드 버튼 바로 아래 필수 고지 -->
+          <p class="upload-privacy">🔒 올린 사진은 외부 서버로 전송·저장되지 않고 이 브라우저 안에서만 분석된 뒤 즉시 메모리에서 해제됩니다.</p>
+          <p class="upload-tip">정면을 바라보고 얼굴이 크게 나온 사진일수록 정확해요. (jpg · png · 최대 15MB)</p>
+        </section>
+
+        <div class="or-divider"><span>또는</span></div>
+
+        <button type="button" id="btn-sample" class="sample-btn">🙂 샘플 얼굴로 먼저 체험하기</button>
+        <p class="sample-note">AI로 만든 샘플 얼굴 사진으로, 사진 없이도 바로 결과를 볼 수 있어요.</p>
+
+        <section class="field-group">
+          <label class="field-label">2. 혈액형 <span class="label-opt">(모르면 ‘잘 모름’ 선택)</span></label>
+          <div class="chip-grid" id="blood-chips">
+            <button type="button" class="chip-btn active" data-blood="A">A형</button>
+            <button type="button" class="chip-btn" data-blood="B">B형</button>
+            <button type="button" class="chip-btn" data-blood="O">O형</button>
+            <button type="button" class="chip-btn" data-blood="AB">AB형</button>
+            <button type="button" class="chip-btn chip-btn--wide" data-blood="none">잘 모름 · 관상 중심</button>
+          </div>
+        </section>
+
+        <section class="field-group">
+          <label class="field-label" for="mbti-select">3. MBTI <span class="label-opt">(선택 · 모르면 그대로 두세요)</span></label>
+          <select id="mbti-select" class="mbti-select">
+            <option value="">선택 안 함 / 잘 모름</option>
+            <option value="ISTJ">ISTJ · 청렴한 현실주의자</option>
+            <option value="ISFJ">ISFJ · 용감한 수호자</option>
+            <option value="INFJ">INFJ · 선의의 옹호자</option>
+            <option value="INTJ">INTJ · 용의주도한 전략가</option>
+            <option value="ISTP">ISTP · 만능 재주꾼</option>
+            <option value="ISFP">ISFP · 호기심 많은 예술가</option>
+            <option value="INFP">INFP · 열정적인 중재자</option>
+            <option value="INTP">INTP · 논리적인 사색가</option>
+            <option value="ESTP">ESTP · 모험을 즐기는 사업가</option>
+            <option value="ESFP">ESFP · 자유로운 영혼의 연예인</option>
+            <option value="ENFP">ENFP · 재기발랄한 활동가</option>
+            <option value="ENTP">ENTP · 뜨거운 논쟁을 즐기는 변론가</option>
+            <option value="ESTJ">ESTJ · 엄격한 관리자</option>
+            <option value="ESFJ">ESFJ · 사교적인 외교관</option>
+            <option value="ENFJ">ENFJ · 정의로운 사회운동가</option>
+            <option value="ENTJ">ENTJ · 대담한 통솔자</option>
+          </select>
+          <p class="upload-tip">선택하면 무료 별칭·요약과 유료 ‘혈액형 × 관상 시너지’에 MBTI 한 문단이 더해져요.</p>
+        </section>
+
+        <section class="field-group">
+          <label class="field-label">4. 성별 <span class="label-opt">(선택)</span></label>
+          <div class="segmented segmented--3" id="gender-group">
+            <button type="button" class="seg-btn" data-gender="F">여성</button>
+            <button type="button" class="seg-btn" data-gender="M">남성</button>
+            <button type="button" class="seg-btn active" data-gender="none">선택 안 함</button>
+          </div>
+        </section>
+
+        <p id="form-error" class="error-msg hidden" role="alert"></p>
+        <p id="form-status" class="status-msg hidden" role="status"></p>
+
+        <button type="button" id="btn-resume" class="resume-btn hidden">📂 이전에 분석한 결과 이어보기</button>
+
+        <p class="fun-notice">관상과 혈액형 풀이는 전통 인상학과 혈액형 성향을 결합한 <strong>재미·참고용 콘텐츠</strong>이며, 의학적·법적·전문적 판단의 근거가 아닙니다.</p>
+      </div>
+    </main>
+
+    <!-- ================= 결과 화면 ================= -->
+    <section id="result-section" class="hidden">
+      <!-- 무료 1: 측정 오버레이 · 삼정 · 얼굴형/별칭 배지 -->
+      <div class="card summary-card">
+        <div class="summary-topline">
+          <span class="type-badge" id="res-badge"></span>
+          <span class="summary-meta" id="res-meta"></span>
+        </div>
+        <h2 class="res-title" id="res-title"></h2>
+
+        <div class="face-canvas-wrap">
+          <canvas id="face-canvas" width="640" height="640" aria-label="얼굴 랜드마크와 삼정 구분선 측정 오버레이"></canvas>
+          <div class="canvas-caption" id="canvas-caption"></div>
+        </div>
+
+        <div class="samjeong-box">
+          <div class="samjeong-head">
+            <span>📐 삼정(三停) 비율</span>
+            <span class="samjeong-dom" id="res-samjeong-dom"></span>
+          </div>
+          <div class="sj-rows">
+            <div class="sj-row">
+              <span class="sj-name">상정 · 이마</span>
+              <div class="sj-track"><div class="sj-fill sj-fill--upper" id="sj-upper-bar"></div></div>
+              <span class="sj-val" id="sj-upper-val"></span>
+            </div>
+            <div class="sj-row">
+              <span class="sj-name">중정 · 눈썹~코끝</span>
+              <div class="sj-track"><div class="sj-fill sj-fill--middle" id="sj-middle-bar"></div></div>
+              <span class="sj-val" id="sj-middle-val"></span>
+            </div>
+            <div class="sj-row">
+              <span class="sj-name">하정 · 코끝~턱끝</span>
+              <div class="sj-track"><div class="sj-fill sj-fill--lower" id="sj-lower-bar"></div></div>
+              <span class="sj-val" id="sj-lower-val"></span>
+            </div>
+          </div>
+          <p class="sj-note" id="res-samjeong-note"></p>
+        </div>
+      </div>
+
+      <!-- 무료 2: 핵심 인상기질 요약 + 키워드 3개 -->
+      <div class="card free-card">
+        <div class="free-head">
+          <span class="free-head-title">무료 요약</span>
+          <span class="free-head-tag">약 25% 공개</span>
+        </div>
+        <h3 class="free-h">핵심 인상기질</h3>
+        <p class="free-summary" id="res-summary"></p>
+        <div class="keyword-grid" id="res-keywords"></div>
+      </div>
+
+      <!-- 유료 잠금 영역 (1,900원) -->
+      <div class="card report-card">
+        <div id="unlocked-badge" class="unlocked-badge hidden">✅ 정밀 리포트 열림 — 오관 풀이·인생 흐름·운세·2027 조언을 모두 볼 수 있어요</div>
+
+        <div class="paid-zone is-locked" id="paid-zone">
+          <div class="paid-content" id="paid-content" aria-hidden="true">
+            <!-- 01 오관 정밀 풀이 -->
+            <section class="report-section">
+              <h3 class="report-h"><span class="report-no">01</span> 오관(五官) 정밀 풀이</h3>
+              <p class="report-lead" id="r-ogwan-lead"></p>
+              <div class="ogwan-grid">
+                <div class="mini-block">
+                  <h4 id="r-forehead-title">이마 · 상정(上停)</h4>
+                  <div class="mini-measure" id="r-forehead-measure"></div>
+                  <p id="r-forehead-text"></p>
+                </div>
+                <div class="mini-block">
+                  <h4 id="r-eyes-title">눈·미간</h4>
+                  <div class="mini-measure" id="r-eyes-measure"></div>
+                  <p id="r-eyes-text"></p>
+                </div>
+                <div class="mini-block">
+                  <h4 id="r-nose-title">코 · 재물궁</h4>
+                  <div class="mini-measure" id="r-nose-measure"></div>
+                  <p id="r-nose-text"></p>
+                </div>
+                <div class="mini-block">
+                  <h4 id="r-mouth-title">입·턱 · 하정(下停)</h4>
+                  <div class="mini-measure" id="r-mouth-measure"></div>
+                  <p id="r-mouth-text"></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 02 초년·중년·말년 인생 흐름 -->
+            <section class="report-section">
+              <h3 class="report-h"><span class="report-no">02</span> 초년·중년·말년 인생 흐름</h3>
+              <p class="report-lead" id="r-life-lead"></p>
+              <div class="life-list">
+                <div class="life-item">
+                  <div class="life-title" id="r-life-early-title"></div>
+                  <p id="r-life-early-text"></p>
+                </div>
+                <div class="life-item">
+                  <div class="life-title" id="r-life-middle-title"></div>
+                  <p id="r-life-middle-text"></p>
+                </div>
+                <div class="life-item">
+                  <div class="life-title" id="r-life-late-title"></div>
+                  <p id="r-life-late-text"></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 03 재물운 · 연애운 · 대인운 · 직업 적성 -->
+            <section class="report-section">
+              <h3 class="report-h"><span class="report-no">03</span> 재물운 · 연애운 · 대인운 · 직업 적성</h3>
+              <div class="fortune-list" id="r-fortunes"></div>
+              <div class="job-box">
+                <span class="job-box-label">🧭 직업 적성 키워드</span>
+                <div class="job-chips" id="r-jobs"></div>
+              </div>
+            </section>
+
+            <!-- 04 혈액형 × 관상 시너지 & 주의할 습관 -->
+            <section class="report-section">
+              <h3 class="report-h"><span class="report-no">04</span> 혈액형 × 관상 시너지 &amp; 주의할 습관</h3>
+              <div class="synergy-title" id="r-synergy-title"></div>
+              <p class="report-lead" id="r-synergy-text"></p>
+              <div class="mini-block synergy-mbti hidden" id="r-synergy-mbti-box">
+                <h4 id="r-synergy-mbti-title"></h4>
+                <p id="r-synergy-mbti-text"></p>
+              </div>
+              <div class="caution-box">
+                <h4>⚠️ 주의할 습관</h4>
+                <ul class="habit-list" id="r-habits"></ul>
+              </div>
+            </section>
+
+            <!-- 05 2027 정미년 대인·운세 조언 -->
+            <section class="report-section">
+              <h3 class="report-h"><span class="report-no">05</span> <span id="r-advice-title">2027 정미년 대인·운세 조언</span></h3>
+              <p class="report-lead" id="r-advice-lead"></p>
+              <div class="tip-list" id="r-advice-tips"></div>
+            </section>
+
+            <!-- 06 결과 카드 · 공유 -->
+            <section class="report-section report-section--last">
+              <h3 class="report-h"><span class="report-no">06</span> 결과 카드 · 공유</h3>
+              <div class="share-card-wrap">
+                <canvas id="share-card-canvas" width="720" height="1000" aria-label="공유용 결과 카드 미리보기"></canvas>
+              </div>
+              <div class="share-actions">
+                <button type="button" id="card-save-btn" class="secondary-btn">🖼️ 결과 카드 이미지 저장</button>
+                <button type="button" id="card-copy-btn" class="ghost-btn">📋 리포트 텍스트 복사</button>
+              </div>
+              <p class="share-hint">저장한 결과 카드는 카톡·SNS에 바로 공유할 수 있어요.</p>
+            </section>
+          </div>
+
+          <!-- 잠금 오버레이: 블러 + CTA 카드 -->
+          <div class="lock-overlay" data-lock-overlay>
+            <div class="lock-card">
+              <div class="lock-eyebrow">AI 관상×혈액형 정밀 리포트 · 1회 결제</div>
+              <div class="lock-title">🔓 1,900원으로 오관 정밀 풀이 + 인생 흐름 + 2027 조언 열기</div>
+              <ul class="lock-list">
+                <li>오관 정밀 풀이 — 이마·눈·미간·코·입·턱</li>
+                <li>초년·중년·말년 인생 흐름</li>
+                <li>재물운 · 연애운 · 대인운 · 직업 적성</li>
+                <li>혈액형 × 관상 시너지 &amp; 주의할 습관</li>
+                <li>2027 정미년 대인·운세 조언</li>
+                <li>결과 카드 텍스트 복사 · 공유 이미지 저장</li>
+              </ul>
+              <div class="lock-preview">
+                <div class="lock-preview-label">미리보기 · 이마 풀이 中</div>
+                <p id="lock-preview-text"></p>
+              </div>
+              <button type="button" class="lock-btn" data-pay-btn>1,900원 결제하고 정밀 리포트 보기</button>
+              <div class="lock-pay-methods">카드 · 카카오페이 · 네이버페이 등 간편결제</div>
+              <div class="lock-sub-note">결제 후 이 기기에서 바로 열립니다 · 1회 결제</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="share-btn" class="secondary-btn">결과 복사 · 공유</button>
+        <button type="button" id="reset-btn" class="ghost-btn">다시 하기</button>
+      </div>
+      <p id="share-toast" class="toast hidden"></p>
+    </section>
+
+    <footer class="footer">
+      <!-- 하단 광고 슬롯 1개만 최소 유지 (유료 잠금 해제 시 숨김) -->
+      <div class="ad-slot ad-slot-mini" id="ad-bottom" aria-label="광고 영역">
+        <span>AD</span>
+      </div>
+      <p>본 서비스는 전통 인상학과 혈액형 성향을 결합한 재미·참고용 콘텐츠입니다.</p>
+      <nav class="cross-links" aria-label="다른 무료 리포트">
+        <a href="https://plan7extra.github.io/saju-2027/">🔮 2027 신년운세 사주</a>
+        <a href="https://plan7extra.github.io/gunghap-2027/">💞 2027 두 사람 궁합</a>
+      </nav>
+      <div class="footer-legal">
+        <p class="footer-business">상호: 플랜세븐 | 대표자: 유재휘 | 사업자등록번호: 590-03-02948 | 문의: <a href="mailto:plan7extra@gmail.com">plan7extra@gmail.com</a></p>
+        <p class="footer-refund"><strong>환불·청약철회 안내</strong> 디지털 콘텐츠 특성상 결제 후 유료 리포트 열람(또는 이어 보기)이 개시되면 전자상거래법 제17조에 따라 환불이 제한됩니다. 단, 결제 오류 및 중복 결제는 위 이메일로 문의 시 확인 후 환불해 드립니다.</p>
+        <p class="footer-disclaimer">전통 인상학·혈액형 성향 기반 재미·참고용 콘텐츠이며, 의학적·법적·전문적 판단의 근거가 되지 않습니다. 얼굴 사진은 서버에 전송·저장되지 않습니다.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 결제 안내 모달 -->
+  <div id="pay-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pay-modal-title">
+    <div class="modal-backdrop" id="pay-modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-icon">🔒</div>
+      <h3 id="pay-modal-title">결제 안내</h3>
+      <p id="pay-modal-desc"></p>
+      <button type="button" id="pay-modal-close" class="secondary-btn modal-close">확인</button>
+    </div>
+  </div>
+
+  <script src="sample_data.js"></script>
+  <script src="face_data.js"></script>
+  <!-- 페이앱 JS API (lite v2) -->
+  <script src="https://lite.payapp.kr/public/api/v2/payapp-lite.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
