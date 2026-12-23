@@ -20,6 +20,13 @@
 </head>
 <body>
   <div class="app-shell">
+    <!-- 🔥 1/15 한정 특가 프로모션 배너 (2027-01-15 23:59:59 KST 자동 종료·정가 복귀) -->
+    <div class="promo-bar promo-only" id="promo-bar" role="region" aria-label="1월 15일 한정 특가 안내">
+      <span class="promo-badge">🔥 1/15 마감 · 47% 특가!</span>
+      <span class="promo-deal"><s class="promo-was">1,900원</s> → <strong class="promo-now">단돈 1,000원</strong></span>
+      <span class="promo-meta"><b class="promo-dday" data-promo-dday>D-23</b> · 마감 즉시 정가 복귀</span>
+    </div>
+
     <header class="hero">
       <div class="badge">🔒 브라우저 안에서만 분석 · 사진 서버 미전송</div>
       <h1>AI 관상 × 혈액형<br />리포트</h1>
@@ -263,7 +270,7 @@
           <div class="lock-overlay" data-lock-overlay>
             <div class="lock-card">
               <div class="lock-eyebrow">AI 관상×혈액형 정밀 리포트 · 1회 결제</div>
-              <div class="lock-title">🔓 1,900원으로 오관 정밀 풀이 + 인생 흐름 + 2027 조언 열기</div>
+              <div class="lock-title">🔓 <span class="promo-only">단돈 1,000원</span><span class="promo-off-only">1,900원</span>으로 오관 정밀 풀이 + 인생 흐름 + 2027 조언 열기</div>
               <ul class="lock-list">
                 <li>오관 정밀 풀이 — 이마·눈·미간·코·입·턱</li>
                 <li>초년·중년·말년 인생 흐름</li>
@@ -276,7 +283,17 @@
                 <div class="lock-preview-label">미리보기 · 이마 풀이 中</div>
                 <p id="lock-preview-text"></p>
               </div>
-              <button type="button" class="lock-btn" data-pay-btn>1,900원 결제하고 정밀 리포트 보기</button>
+              <div class="promo-price promo-only" aria-label="한정 특가 1,000원, 정가 1,900원">
+                <span class="promo-price-badge">47%↓ · 900원 할인</span>
+                <div class="promo-price-row">
+                  <s class="promo-was">1,900원</s>
+                  <span class="promo-arrow">→</span>
+                  <strong class="promo-now">1,000원</strong>
+                </div>
+                <p class="promo-urgency">1월 15일 자정 지나면 정가(1,900원)로 바로 올라갑니다</p>
+                <p class="promo-punch">커피 한 잔보다 싼 단돈 1,000원! 지금이 제일 쌉니다</p>
+              </div>
+              <button type="button" class="lock-btn" data-pay-btn><span class="promo-only">🔥 단돈 1,000원으로 정밀 리포트 열기 (정가 1,900원)</span><span class="promo-off-only">1,900원 결제하고 정밀 리포트 보기</span></button>
               <div class="lock-pay-methods">카드 · 카카오페이 · 네이버페이 등 간편결제</div>
               <div class="lock-sub-note">결제 후 이 기기에서 바로 열립니다 · 1회 결제</div>
             </div>

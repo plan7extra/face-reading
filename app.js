@@ -9,6 +9,27 @@
 (function () {
   "use strict";
 
+  // =========================================================================
+  // 🔥 1/15 한정 특가 프로모션 (2027-01-15 23:59:59 KST 마감 → 이후 자동 정가 복귀)
+  // =========================================================================
+  var PROMO_END_AT = new Date("2027-01-15T23:59:59+09:00").getTime();
+  var IS_PROMO_ACTIVE = Date.now() <= PROMO_END_AT;
+  // 마감일(1/15)을 D-DAY로 두는 계산: 2026-12-23 기준 D-23
+  var PROMO_DDAY = Math.max(0, Math.ceil((PROMO_END_AT - Date.now()) / 86400000) - 1);
+  var REGULAR_PRICE = 1900;
+  var PROMO_PRICE = 1000;
+
+  // 할인 중일 때만 특가 배너·취소선·특가 문구를 노출 (종료 후엔 원래 문구 그대로)
+  function applyPromoUI() {
+    if (!IS_PROMO_ACTIVE) return;
+    document.body.classList.add("promo-active");
+    var els = document.querySelectorAll("[data-promo-dday]");
+    for (var i = 0; i < els.length; i++) {
+      els[i].textContent = PROMO_DDAY > 0 ? "D-" + PROMO_DDAY : "D-DAY";
+    }
+  }
+  applyPromoUI();
+
   var $ = function (id) { return document.getElementById(id); };
   var FE = window.FaceEngine;
 
@@ -19,7 +40,7 @@
     userid: "plan7extra",
     shopname: "AI 관상×혈액형 리포트",
     goodname: "AI 관상×혈액형 정밀 리포트",
-    price: 1900
+    price: IS_PROMO_ACTIVE ? PROMO_PRICE : REGULAR_PRICE
   };
   var UNLOCK_KEY = "face2027_unlocked";
   var RECORD_KEY = "face2027_record";
@@ -1123,6 +1144,9 @@
     requestPayment: requestPayment,
     unlockAccess: unlockAccess,
     applyLockState: applyLockState,
+    PROMO_END_AT: PROMO_END_AT,
+    IS_PROMO_ACTIVE: IS_PROMO_ACTIVE,
+    PROMO_DDAY: PROMO_DDAY,
     analyzeSample: analyzeSample,
     analyzeFile: analyzeFile,
     restoreRecord: restoreRecord,
