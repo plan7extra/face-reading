@@ -158,7 +158,7 @@
   function requestPayment() {
     if (unlocked) return;
     if (!PAYAPP_CONFIG.userid) {
-      showPayModal("페이앱 결제 연동 준비 중입니다", "판매자 계정이 연결되면 카드·카카오페이·네이버페이로 바로 결제하고 정밀 리포트를 열 수 있어요.");
+      showPayModal("페이앱 결제 연동 준비 중입니다", "판매자 계정이 연결되면 카드·네이버페이로 바로 결제하고 정밀 리포트를 열 수 있어요.");
       return;
     }
     if (typeof PayApp === "undefined") {
@@ -177,7 +177,7 @@
         shopname: PAYAPP_CONFIG.shopname,
         goodname: PAYAPP_CONFIG.goodname,
         price: PAYAPP_CONFIG.price,
-        openpaytype: "card,kakaopay,naverpay",
+        openpaytype: "card,naverpay",
         returnurl: buildReturnUrl(),
         charset: "utf-8",
         var1: "face2027_unlock"
